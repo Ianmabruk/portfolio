@@ -1,14 +1,179 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Mabrix Technologies - We build digital experiences that move businesses forward. Web Development, Software Development, UI/UX Design, Mobile Apps, and Digital Marketing." />
-    <title>Mabrix Technologies | Digital Innovation Studio</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ian Mabruk Studio — Engineering &amp; Design</title>
+  <style>
+    :root {
+      --bg: #121417;
+      --surface: #181b20;
+      --ink: #f3f1ed;
+      --muted: #b4b9c2;
+      --accent: #d6c7b2;
+      --border: rgba(243, 241, 237, 0.14);
+      --radius: 14px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --scroll-p: 0;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 400 clamp(1rem, 0.4vw + 0.92rem, 1.125rem)/1.6 system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+    .nav-wrap { position: fixed; inset-block-start: 1rem; inset-inline: 1rem; z-index: 50; display: flex; justify-content: center; pointer-events: none; }
+    .nav-pill { pointer-events: auto; display: flex; align-items: center; gap: 1.25rem; padding: 0.6rem 1rem; border-radius: 999px; background: rgba(18,20,23,0.72); border: 1px solid var(--border); backdrop-filter: blur(14px); transition: transform .35s var(--ease), background-color .35s var(--ease); }
+    .nav-pill[data-scrolled="true"] { background: rgba(18,20,23,0.92); transform: translateY(2px); }
+    .nav-links { display: flex; gap: 1rem; list-style: none; margin: 0; padding: 0; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: .92rem; min-height: 44px; display: inline-flex; align-items: center; }
+    .nav-links a:hover { color: var(--ink); }
+    .brand { color: var(--ink); text-decoration: none; font-weight: 600; white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center; }
+    .btn { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: .65rem 1.15rem; border-radius: 999px; border: 1px solid var(--border); background: var(--accent); color: var(--bg); font-weight: 600; text-decoration: none; cursor: pointer; }
+    .btn--ghost { background: transparent; color: var(--ink); }
+    .menu-btn { display: none; }
+
+    @media (max-width: 720px) {
+      .nav-links { display: none; }
+      .nav-pill { width: 100%; justify-content: space-between; }
+      .menu-btn { display: inline-flex; min-height: 44px; min-width: 44px; align-items: center; justify-content: center; border-radius: 999px; border: 1px solid var(--border); background: transparent; color: var(--ink); cursor: pointer; }
+    }
+    .drawer { position: fixed; inset: 0; background: rgba(18,20,23,0.96); z-index: 60; display: none; flex-direction: column; gap: 1rem; padding: 5rem 1.5rem 2rem; }
+    .drawer.open { display: flex; }
+    .drawer a { color: var(--ink); text-decoration: none; font-size: 1.1rem; min-height: 44px; display: flex; align-items: center; }
+
+    .hero { position: relative; min-height: 92svh; display: grid; align-items: end; overflow: hidden; padding: clamp(6rem,12vw,9rem) clamp(1.25rem,4vw,3.5rem) 3.5rem; }
+    .hero__media { position: absolute; inset: -12% 0; will-change: transform; }
+    .hero__media img { width: 100%; height: 100%; object-fit: cover; transform: translate3d(0, calc(var(--scroll-p) * 14%), 0) scale(1.06); }
+    .hero__scrim { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(18,20,23,0.88) 0%, rgba(18,20,23,0.45) 60%, rgba(18,20,23,0.25) 100%), linear-gradient(180deg, rgba(18,20,23,0.35) 0%, var(--bg) 100%); }
+    .hero__content { position: relative; max-width: 44rem; }
+    .eyebrow { color: var(--accent); letter-spacing: .14em; font-size: .78rem; text-transform: uppercase; }
+    h1 { margin: .5rem 0 1rem; font-size: clamp(2.4rem,5.5vw,4.5rem); line-height: 1.04; letter-spacing: -.025em; }
+    .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+
+    .section { max-width: 76rem; margin: 0 auto; padding: clamp(3.5rem,8vw,6rem) clamp(1.25rem,4vw,2.5rem); }
+    .grid-4 { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(15rem,1fr)); }
+    .card { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); padding: 1.15rem; }
+    .card img { width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 10px; display: block; }
+    .metrics { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1rem; font-variant-numeric: tabular-nums; }
+    .metrics strong { display: block; font-size: 1.5rem; }
+
+    [data-reveal] { opacity: 0; transform: translate3d(0,20px,0); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+    [data-reveal="in"] { opacity: 1; transform: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .hero__media img { transform: none; }
+      [data-reveal] { opacity: 1; transform: none; transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="nav-wrap">
+    <nav class="nav-pill" aria-label="Primary">
+      <a class="brand" href="#top">Ian Mabruk</a>
+      <ul class="nav-links">
+        <li><a href="#capabilities">Services</a></li>
+        <li><a href="#practice">Practice</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" onclick="document.querySelector('.drawer').classList.add('open');this.setAttribute('aria-expanded','true')">☰</button>
+      <a class="btn" href="#contact">Start a Project</a>
+    </nav>
+  </div>
+  <div class="drawer" role="dialog" aria-label="Mobile menu">
+    <button class="btn btn--ghost" type="button" onclick="document.querySelector('.drawer').classList.remove('open');document.querySelector('.menu-btn').setAttribute('aria-expanded','false')">Close</button>
+    <a href="#capabilities" onclick="document.querySelector('.drawer').classList.remove('open')">Services</a>
+    <a href="#practice" onclick="document.querySelector('.drawer').classList.remove('open')">Practice</a>
+    <a href="#work" onclick="document.querySelector('.drawer').classList.remove('open')">Work</a>
+    <a href="#contact" onclick="document.querySelector('.drawer').classList.remove('open')">Contact</a>
+  </div>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero__media" aria-hidden="true">
+        <img src="/assets/hero-house.jpg" alt="" loading="eager" decoding="async" fetchpriority="high" style="aspect-ratio:16/9;" />
+      </div>
+      <div class="hero__scrim" aria-hidden="true"></div>
+      <div class="hero__content" data-reveal="in">
+        <span class="eyebrow">01 / Studio &amp; Portfolio</span>
+        <h1>Engineering &amp; Design That Ships.</h1>
+        <p>Full-stack systems, mobile apps, practical AI workflows, and growth marketing—built under one roof.</p>
+        <div class="actions">
+          <a class="btn" href="#work">Selected Work</a>
+          <a class="btn btn--ghost" href="#contact">Book a Call</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="capabilities" class="section" data-reveal>
+      <span class="eyebrow">02 / Capabilities</span>
+      <h2>Core disciplines</h2>
+      <div class="grid-4">
+        <article class="card"><img src="/assets/work-hok.jpg" alt="Web architecture preview" loading="lazy" decoding="async" style="aspect-ratio:16/10;" /><h3>Web Systems</h3><p>Fast storefronts, portals, and APIs.</p></article>
+        <article class="card"><img src="/assets/work-sauti.jpg" alt="Mobile app screen preview" loading="lazy" decoding="async" style="aspect-ratio:16/10;" /><h3>Mobile Apps</h3><p>iOS, Android, and offline-ready flows.</p></article>
+        <article class="card"><img src="/assets/practice-desk.jpg" alt="AI workflow engineering desk" loading="lazy" decoding="async" style="aspect-ratio:16/10;" /><h3>AI &amp; Automation</h3><p>Applied LLM pipelines and ops tools.</p></article>
+        <article class="card"><img src="/assets/work-winga.jpg" alt="Growth analytics workspace" loading="lazy" decoding="async" style="aspect-ratio:16/10;" /><h3>Brand &amp; Growth</h3><p>Positioning, SEO, and conversion.</p></article>
+      </div>
+    </section>
+
+    <section id="practice" class="section" data-reveal>
+      <span class="eyebrow">03 / Practice</span>
+      <div class="grid-4" style="grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); align-items: center;">
+        <img src="/assets/practice-desk.jpg" alt="Developer laptop and notebook on a timber desk" loading="lazy" decoding="async" style="width:100%;aspect-ratio:4/3;border-radius:var(--radius);display:block;object-fit:cover;" />
+        <div>
+          <h2>Senior engineering with editorial discipline.</h2>
+          <p>Direct architecture, UI/UX craft, and launch accountability without agency bloat.</p>
+          <div class="metrics">
+            <div><strong>120+</strong><span>Shipped</span></div>
+            <div><strong>98%</strong><span>Retention</span></div>
+            <div><strong>Multi-age</strong><span>Accessible UI</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" class="section" data-reveal>
+      <span class="eyebrow">04 / Selected Work</span>
+      <div class="grid-4">
+        <article class="card"><img src="/assets/work-pazuri.jpg" alt="Pazuri Seafood storefront" loading="lazy" decoding="async" style="aspect-ratio:16/10;" /><h3>Pazuri Seafood</h3><p>Commerce &amp; zone delivery.</p></article>
+        <article class="card"><img src="/assets/work-hok.jpg" alt="HOK Interiors portal" loading="lazy" decoding="async" style="aspect-ratio:16/10;" /><h3>HOK Interiors</h3><p>Catalog &amp; consultation flow.</p></article>
+        <article class="card"><img src="/assets/work-sauti.jpg" alt="Sauti Pay app" loading="lazy" decoding="async" style="aspect-ratio:16/10;" /><h3>Sauti Pay</h3><p>Payments &amp; reconciliation.</p></article>
+        <article class="card"><img src="/assets/work-winga.jpg" alt="Winga FX platform" loading="lazy" decoding="async" style="aspect-ratio:16/10;" /><h3>Winga FX</h3><p>Multi-market web presence.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="section" data-reveal>
+    <div class="card">
+      <h2>Have a product to launch?</h2>
+      <p>Share scope, timeline, and target outcomes—no bloated intake forms.</p>
+      <a class="btn" href="mailto:hello@example.com">Get in Touch</a>
+    </div>
+  </footer>
+
+  <script>
+    const pill = document.querySelector(".nav-pill");
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let ticking = false;
+    const updateScroll = () => {
+      const y = window.scrollY;
+      pill.dataset.scrolled = y > 48 ? "true" : "false";
+      if (!reduced) {
+        const max = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+        document.documentElement.style.setProperty("--scroll-p", (y / max).toFixed(4));
+      }
+      ticking = false;
+    };
+    window.addEventListener("scroll", () => {
+      if (!ticking) { window.requestAnimationFrame(updateScroll); ticking = true; }
+    }, { passive: true });
+    updateScroll();
+
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.setAttribute("data-reveal", "in"); io.unobserve(e.target); }
+    }), { threshold: 0.12 });
+    document.querySelectorAll("[data-reveal]").forEach((el) => io.observe(el));
+  </script>
+</body>
 </html>

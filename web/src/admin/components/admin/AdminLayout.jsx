@@ -6,7 +6,7 @@ import { adminApi } from '../../services/api'
 import {
   LayoutDashboard, Home, Briefcase, FileText, MessageSquare,
   Tag, Users, Mail, Settings, LogOut, Menu, X,
-  Image, Share2
+  Share2, Building2, UserCircle
 } from 'lucide-react'
 import './AdminLayout.css'
 
@@ -18,6 +18,9 @@ const navItems = [
   { path: '/admin/community', label: 'Community', icon: Users },
   { path: '/admin/contact', label: 'Contact', icon: Mail },
   { path: '/admin/social-links', label: 'Social Links', icon: Share2 },
+  { path: '/admin/profile', label: 'Profile', icon: UserCircle },
+  { path: '/admin/clients', label: 'Clients', icon: Users },
+  { path: '/admin/company', label: 'Company Center', icon: Building2 },
   { path: '/admin/settings', label: 'Settings', icon: Settings },
 ]
 

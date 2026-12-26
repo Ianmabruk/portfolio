@@ -13,8 +13,9 @@
 
 .admin-sidebar {
   width: 260px;
-  background: var(--color-charcoal);
-  color: var(--color-white);
+  background: #ffffff;
+  color: #151719;
+  border-right: 1px solid #e9edf0;
   display: flex;
   flex-direction: column;
   position: fixed;
@@ -30,7 +31,7 @@
 
 .admin-sidebar__header {
   padding: 1.5rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid #e9edf0;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -60,20 +61,20 @@
   gap: 0.75rem;
   padding: 0.75rem 1.5rem;
   font-size: 0.9375rem;
-  color: rgba(255, 255, 255, 0.6);
+  color: #60676d;
   transition: all 0.2s ease;
   text-decoration: none;
 }
 
 .admin-nav-item:hover {
-  color: var(--color-white);
-  background: rgba(255, 255, 255, 0.05);
+  color: #151719;
+  background: #f5f8fa;
 }
 
 .admin-nav-item--active {
-  color: var(--color-white);
-  background: rgba(255, 255, 255, 0.1);
-  border-left: 3px solid var(--color-white);
+  color: #197dbb;
+  background: #edf7d5;
+  border-left: 3px solid #b5dc43;
 }
 
 .admin-nav-item--logout {
@@ -92,7 +93,7 @@
 
 .admin-sidebar__footer {
   padding: 1rem 1.5rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid #e9edf0;
 }
 
 .admin-main {

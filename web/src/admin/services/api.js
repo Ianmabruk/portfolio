@@ -48,6 +48,7 @@ export const publicApi = {
   submitInquiry: (data) => api.post('/contact', data),
 };
 
+
 export const adminApi = {
   login: (data) => api.post('/auth/login', data),
   getProfile: () => api.get('/auth/profile'),
@@ -129,6 +130,12 @@ export const adminApi = {
   updateSocialLink: (id, data) => api.put(`/social-links/${id}`, data),
   deleteSocialLink: (id) => api.delete(`/social-links/${id}`),
   getActivities: () => api.get('/admin/activities'),
+  getClients: (params) => api.get('/admin/clients', { params }),
+  createClient: (data) => api.post('/admin/clients', data),
+  updateClient: (id, data) => api.patch(`/admin/clients/${id}`, data),
+  deleteClient: (id) => api.delete(`/admin/clients/${id}`),
+  getCompany: () => api.get('/admin/company'),
+  updateCompany: (data) => api.patch('/admin/company', data),
 };
 
 export { UPLOADS_URL };

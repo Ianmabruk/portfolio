@@ -1,5 +1,6 @@
 import { Route, Routes } from 'react-router-dom';
 import PortfolioSite from './PortfolioSite';
+import { PublicCompanyPage, PublicProjectsPage } from './PublicPages';
 
 import AdminLogin from './admin/pages/admin/AdminLogin';
 import AdminLayout from './admin/components/admin/AdminLayout';
@@ -15,6 +16,9 @@ import AdminInquiries from './admin/pages/admin/AdminInquiries';
 import AdminMedia from './admin/pages/admin/AdminMedia';
 import AdminSettings from './admin/pages/admin/AdminSettings';
 import AdminSocialLinks from './admin/pages/admin/AdminSocialLinks';
+import AdminProfile from './admin/pages/admin/AdminProfile';
+import AdminClients from './admin/pages/admin/AdminClients';
+import AdminCompany from './admin/pages/admin/AdminCompany';
 
 /**
  * One application, two areas:
@@ -28,6 +32,9 @@ export default function App() {
   return (
     <Routes>
       <Route path="/" element={<PortfolioSite />} />
+      <Route path="/projects" element={<PublicProjectsPage />} />
+      <Route path="/projects/:slug" element={<PublicProjectsPage />} />
+      <Route path="/company" element={<PublicCompanyPage />} />
 
       <Route path="/admin/login" element={<AdminLogin />} />
       <Route path="/admin" element={<AdminLayout />}>
@@ -44,6 +51,9 @@ export default function App() {
         <Route path="media" element={<AdminMedia />} />
         <Route path="settings" element={<AdminSettings />} />
         <Route path="social-links" element={<AdminSocialLinks />} />
+        <Route path="profile" element={<AdminProfile />} />
+        <Route path="clients" element={<AdminClients />} />
+        <Route path="company" element={<AdminCompany />} />
       </Route>
 
       <Route path="*" element={<PortfolioSite />} />

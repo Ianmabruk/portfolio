@@ -44,6 +44,14 @@ export type Service = {
 
 export type SiteSettings = Record<string, string | null>;
 
+export type SocialLink = {
+  id: number;
+  platform: string;
+  url: string;
+  active: number;
+  ordering: number;
+};
+
 export type ApiResponse<T> = {
   success: boolean;
   data: T;

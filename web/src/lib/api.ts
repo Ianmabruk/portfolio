@@ -1,11 +1,11 @@
-import type { ApiResponse, Project, Service, SiteSettings } from './types';
+import type { ApiResponse, Project, Service, SiteSettings, SocialLink } from './types';
 
 /**
  * The public portfolio reads all content from the existing Mabrix API that backs
  * the admin dashboard. In development Vite proxies /api and /uploads to the API
  * server; in production set VITE_API_URL / VITE_UPLOADS_URL.
  */
-const API_BASE = (import.meta.env.VITE_API_URL as string | undefined) ?? '/api';
+export const API_BASE = (import.meta.env.VITE_API_URL as string | undefined) ?? '/api';
 const UPLOADS_BASE = (import.meta.env.VITE_UPLOADS_URL as string | undefined) ?? '';
 
 /** Turns a stored image reference into a loadable URL. */
@@ -56,8 +56,10 @@ async function request<T>(path: string, signal?: AbortSignal): Promise<T> {
 
 export const api = {
   getProjects: (signal?: AbortSignal) => request<Project[]>('/portfolio', signal),
+  getProject: (slug: string, signal?: AbortSignal) => request<Project>(`/portfolio/slug/${encodeURIComponent(slug)}`, signal),
   getServices: (signal?: AbortSignal) => request<Service[]>('/services', signal),
   getSettings: (signal?: AbortSignal) => request<SiteSettings>('/settings', signal),
+  getSocialLinks: (signal?: AbortSignal) => request<SocialLink[]>('/social-links', signal),
 };
 
 /**

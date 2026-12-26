@@ -235,6 +235,14 @@
   opacity: 0.6;
 }
 
+.profile-admin-preview {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid #e9edf0;
+}
+
 @media (max-width: 640px) {
   .admin-gallery__grid {
     grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
